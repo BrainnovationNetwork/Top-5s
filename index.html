@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Brain Health Toolkit | Brainnovation Network</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:      #1B365D;
+    --navy-dark: #12253f;
+    --navy-mid:  #244878;
+    --blue:      #407EC9;
+    --blue-pale: #EBF2FB;
+    --teal:      #6DCDB8;
+    --teal-pale: #E2F6F2;
+    --teal-mid:  #A8E4D8;
+    --coral:     #E06287;
+    --coral-pale:#FAEAEF;
+    --cream:     #F8F9FC;
+    --white:     #FDFEFF;
+    --charcoal:  #1A2030;
+    --grey:      #5A6378;
+    --linen:     #EEF1F8;
+    --gold:      #C9A96E;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--charcoal); overflow-x:hidden; }
+
+  /* HEADER */
+  .page-header {
+    background:linear-gradient(150deg,var(--navy-dark) 0%,var(--navy) 50%,var(--navy-mid) 100%);
+    padding:80px 24px 90px;
+    position:relative; overflow:hidden; text-align:center;
+  }
+  .page-header::before {
+    content:''; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 80%, rgba(109,205,184,.18) 0%,transparent 55%),
+      radial-gradient(ellipse 45% 55% at 90% 10%, rgba(64,126,201,.22) 0%,transparent 55%);
+  }
+  .page-header::after {
+    content:''; position:absolute; bottom:-80px; right:-80px;
+    width:320px; height:320px;
+    border:1px solid rgba(109,205,184,.18); border-radius:50%; pointer-events:none;
+  }
+  .header-badge {
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:10px; font-weight:500; letter-spacing:3.5px; text-transform:uppercase;
+    color:var(--teal); margin-bottom:28px; position:relative; z-index:1;
+    animation:fadeUp .7s ease both;
+  }
+  .header-badge::before,.header-badge::after {
+    content:''; display:inline-block; width:24px; height:1px; background:var(--teal); opacity:.5;
+  }
+  .page-header h1 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(34px,5.5vw,66px); font-weight:300;
+    color:#fff; line-height:1.12; max-width:780px; margin:0 auto 22px;
+    position:relative; z-index:1; animation:fadeUp .7s .12s ease both;
+  }
+  .page-header h1 em { font-style:italic; color:var(--teal); }
+  .page-header p {
+    font-size:clamp(15px,1.8vw,18px); font-weight:300;
+    color:rgba(255,255,255,.65); max-width:520px; margin:0 auto;
+    line-height:1.8; position:relative; z-index:1; animation:fadeUp .7s .24s ease both;
+  }
+
+  /* TAB NAV */
+  .tab-nav {
+    background:var(--navy-dark);
+    position:sticky; top:0; z-index:50;
+    box-shadow:0 4px 24px rgba(18,37,63,.45);
+  }
+  .tab-nav-inner {
+    max-width:960px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr 1fr;
+  }
+  .tab-btn {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px; padding:22px 16px 18px;
+    font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500;
+    letter-spacing:2px; text-transform:uppercase;
+    color:rgba(255,255,255,.4); background:transparent; border:none;
+    border-bottom:3px solid transparent;
+    cursor:pointer; transition:all .25s ease; position:relative;
+  }
+  .tab-btn + .tab-btn { border-left:1px solid rgba(255,255,255,.08); }
+  .tab-btn:hover { color:rgba(255,255,255,.8); background:rgba(255,255,255,.04); }
+  .tab-btn.active {
+    color:#fff; border-bottom-color:var(--teal);
+    background:rgba(109,205,184,.1);
+  }
+  .tab-btn .tab-icon { font-size:24px; display:block; }
+  .tab-btn .tab-label { display:block; }
+  .tab-btn .tab-sub {
+    display:block; font-size:9px; letter-spacing:1.5px;
+    opacity:.4; margin-top:1px; text-transform:uppercase;
+  }
+  .tab-btn.active .tab-sub { color:var(--teal); opacity:.7; }
+
+  /* CONTENT */
+  .tab-content { display:none; animation:fadeUp .4s ease; }
+  .tab-content.active { display:block; }
+
+  .section-wrap { max-width:960px; margin:0 auto; padding:72px 24px; }
+
+  .section-intro { text-align:center; margin-bottom:60px; }
+  .section-intro .eyebrow {
+    font-size:10px; font-weight:500; letter-spacing:3.5px;
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .section-intro h2 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(28px,4vw,48px); font-weight:400;
+    line-height:1.2; color:var(--charcoal); margin-bottom:18px;
+  }
+  .section-intro h2 em { font-style:italic; }
+  .section-intro p {
+    font-size:15.5px; color:var(--grey); line-height:1.85;
+    max-width:620px; margin:0 auto;
+  }
+
+  /* CARDS */
+  .cards-grid {
+    display:grid; gap:24px;
+    grid-template-columns:1fr;
+  }
+
+  .card {
+    background:var(--white); border-radius:16px;
+    border:1.5px solid var(--linen);
+    overflow:hidden; transition:box-shadow .3s, transform .3s;
+    cursor:pointer;
+  }
+  .card:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(27,54,93,.1); }
+
+  .card-header {
+    padding:28px 32px 24px;
+    display:flex; align-items:flex-start; gap:20px;
+    border-bottom:1px solid var(--linen);
+    position:relative;
+  }
+  .card-num {
+    font-family:'Cormorant Garamond',serif;
+    font-size:52px; font-weight:300; line-height:1;
+    flex-shrink:0; opacity:.18; position:absolute; top:16px; right:24px;
+    color:var(--navy);
+  }
+  .card-icon-wrap {
+    width:52px; height:52px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; flex-shrink:0;
+  }
+  .card-title-block {}
+  .card-label {
+    font-size:10px; font-weight:500; letter-spacing:3px;
+    text-transform:uppercase; margin-bottom:6px;
+  }
+  .card-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(20px,2.5vw,26px); font-weight:500;
+    color:var(--charcoal); line-height:1.2;
+  }
+
+  .card-body { padding:28px 32px; }
+  .card-body p { font-size:15px; line-height:1.88; color:var(--grey); margin-bottom:16px; }
+  .card-body p:last-child { margin-bottom:0; }
+  .card-body p strong { color:var(--charcoal); font-weight:500; }
+
+  .card-callout {
+    border-radius:8px; padding:16px 20px;
+    margin:20px 0; font-size:14px; line-height:1.7;
+    font-style:italic;
+  }
+
+  .card-how {
+    margin-top:20px; padding-top:20px;
+    border-top:1px solid var(--linen);
+  }
+  .card-how-label {
+    font-size:10px; font-weight:500; letter-spacing:2.5px;
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .card-how ul {
+    list-style:none; display:flex; flex-direction:column; gap:8px;
+  }
+  .card-how ul li {
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:13.5px; color:var(--grey); line-height:1.6;
+  }
+  .card-how ul li::before {
+    content:''; display:block; width:6px; height:6px;
+    border-radius:50%; flex-shrink:0; margin-top:6px;
+  }
+
+  .source-tag {
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:18px; font-size:11px; color:var(--grey);
+    font-weight:400; letter-spacing:.3px;
+  }
+  .source-tag::before {
+    content:''; display:inline-block; width:16px; height:1px; background:currentColor; opacity:.4;
+  }
+
+  /* FOOD tab colors */
+  .foods .section-intro .eyebrow { color:var(--teal); }
+  .foods .section-intro h2 em { color:var(--navy); }
+  .foods .card { border-top:3px solid var(--teal); }
+  .foods .card-icon-wrap { background:var(--teal-pale); }
+  .foods .card-label { color:var(--teal); }
+  .foods .card-callout { background:var(--teal-pale); border-left:3px solid var(--teal); color:var(--navy); }
+  .foods .card-how-label { color:var(--teal); }
+  .foods .card-how ul li::before { background:var(--teal); }
+
+  /* SUPPLEMENTS tab colors */
+  .supplements .section-intro .eyebrow { color:var(--blue); }
+  .supplements .section-intro h2 em { color:var(--navy); }
+  .supplements .card { border-top:3px solid var(--blue); }
+  .supplements .card-icon-wrap { background:var(--blue-pale); }
+  .supplements .card-label { color:var(--blue); }
+  .supplements .card-callout { background:var(--blue-pale); border-left:3px solid var(--blue); color:var(--navy); }
+  .supplements .card-how-label { color:var(--blue); }
+  .supplements .card-how ul li::before { background:var(--blue); }
+
+  /* HABITS tab colors */
+  .habits .section-intro .eyebrow { color:var(--coral); }
+  .habits .section-intro h2 em { color:var(--navy); }
+  .habits .card { border-top:3px solid var(--coral); }
+  .habits .card-icon-wrap { background:var(--coral-pale); }
+  .habits .card-label { color:var(--coral); }
+  .habits .card-callout { background:var(--coral-pale); border-left:3px solid var(--coral); color:var(--navy); }
+  .habits .card-how-label { color:var(--coral); }
+  .habits .card-how ul li::before { background:var(--coral); }
+
+  /* EXPAND/COLLAPSE */
+  .card-expand-btn {
+    width:100%; display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; background:none; border:none; border-top:1px solid var(--linen);
+    cursor:pointer; font-family:'DM Sans',sans-serif;
+    font-size:12px; font-weight:500; letter-spacing:1.5px;
+    text-transform:uppercase; color:var(--grey);
+    transition:color .25s;
+  }
+  .card-expand-btn:hover { color:var(--navy); }
+  .expand-icon {
+    width:26px; height:26px; border-radius:50%;
+    border:1.5px solid var(--linen); display:flex; align-items:center; justify-content:center;
+    transition:all .3s; flex-shrink:0;
+  }
+  .card.open .expand-icon { transform:rotate(45deg); }
+  .card-body {
+    max-height:0; overflow:hidden;
+    transition:max-height .5s cubic-bezier(0,1,0,1);
+    padding:0 32px;
+  }
+  .card.open .card-body {
+    max-height:800px;
+    transition:max-height .6s ease;
+    padding:28px 32px;
+  }
+
+  /* TRACKER */
+  .tracker-strip {
+    background:var(--navy); padding:40px 24px; text-align:center;
+  }
+  .tracker-inner { max-width:720px; margin:0 auto; }
+  .tracker-inner h3 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(22px,3vw,34px); font-weight:400;
+    color:#fff; margin-bottom:10px;
+  }
+  .tracker-inner h3 em { font-style:italic; color:var(--teal); }
+  .tracker-inner p { font-size:14px; color:rgba(255,255,255,.55); margin-bottom:28px; }
+  .tracker-chips {
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+    margin-bottom:24px;
+  }
+  .tracker-chip {
+    padding:8px 18px; border-radius:20px;
+    border:1.5px solid rgba(255,255,255,.2);
+    font-size:12px; font-weight:500; color:rgba(255,255,255,.65);
+    background:transparent; cursor:pointer; transition:all .25s;
+    font-family:'DM Sans',sans-serif;
+  }
+  .tracker-chip.done { background:var(--teal); border-color:var(--teal); color:var(--navy); font-weight:600; }
+  .tracker-count {
+    font-size:13px; color:rgba(255,255,255,.45); letter-spacing:1px;
+  }
+  .tracker-count span { color:var(--teal); font-weight:500; }
+
+  /* FOOTER */
+  .page-footer {
+    background:var(--navy-dark); padding:56px 24px; text-align:center;
+    border-top:2px solid var(--teal);
+  }
+  .page-footer p {
+    font-family:'Cormorant Garamond',serif; font-size:18px; font-style:italic;
+    font-weight:300; color:rgba(255,255,255,.55); max-width:540px;
+    margin:0 auto 16px; line-height:1.65;
+  }
+  .page-footer span { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--teal); }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background:var(--linen); padding:24px;
+    border-top:1px solid rgba(27,54,93,.08);
+    text-align:center;
+  }
+  .disclaimer p {
+    font-size:12px; color:var(--grey); line-height:1.7;
+    max-width:700px; margin:0 auto;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);} }
+  .fade-in { opacity:0; transform:translateY(20px); transition:opacity .6s ease,transform .6s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+  .stagger > *:nth-child(1){transition-delay:0s;}
+  .stagger > *:nth-child(2){transition-delay:.08s;}
+  .stagger > *:nth-child(3){transition-delay:.16s;}
+  .stagger > *:nth-child(4){transition-delay:.24s;}
+  .stagger > *:nth-child(5){transition-delay:.32s;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="page-header">
+  <div class="header-badge">Brainnovation Network</div>
+  <h1>Your Brain Health<br><em>Toolkit</em></h1>
+  <p>Evidence-backed foods, supplements, and daily habits that actually move the needle on cognitive and nervous system health during perimenopause and menopause.</p>
+</header>
+
+<!-- TAB NAV -->
+<nav class="tab-nav">
+  <div class="tab-nav-inner">
+    <button class="tab-btn active" onclick="switchTab('foods', this)">
+      <span class="tab-icon">🥦</span>
+      <span class="tab-label">Top 5 Foods</span>
+      <span class="tab-sub">tap to explore</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('supplements', this)">
+      <span class="tab-icon">💊</span>
+      <span class="tab-label">Top 5 Supplements</span>
+      <span class="tab-sub">tap to explore</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('habits', this)">
+      <span class="tab-icon">🔁</span>
+      <span class="tab-label">Top 5 Daily Habits</span>
+      <span class="tab-sub">tap to explore</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ FOODS ═══ -->
+<div id="tab-foods" class="tab-content active foods">
+  <div class="section-wrap">
+    <div class="section-intro fade-in">
+      <p class="eyebrow">Eat for your brain</p>
+      <h2>Five foods that <em>protect and fuel</em> your shifting brain</h2>
+      <p>These aren't superfoods in the trendy sense. They're specific nutrients with documented roles in brain inflammation, estrogen metabolism, and cognitive function. The research behind each one is solid.</p>
+    </div>
+
+    <div class="cards-grid stagger">
+
+      <!-- FOOD 1: Fatty Fish -->
+      <div class="card fade-in" id="food-1">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🐟</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Food 01</p>
+            <h3 class="card-title">Fatty Fish</h3>
+          </div>
+          <span class="card-num">01</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('food-1')">
+          Why your brain craves it
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Your brain is roughly 60% fat. A big chunk of that is DHA, an omega-3 fatty acid found in highest concentrations in fatty fish like salmon, sardines, mackerel, and herring. Without enough DHA, your brain cell membranes get less fluid, signals travel more slowly, and neuroinflammation creeps up.</p>
+          <p>During perimenopause, when estrogen stops doing its anti-inflammatory job as reliably, this becomes more urgent. A 2022 systematic review of nine randomised controlled trials found omega-3 supplementation significantly improved memory, learning, cognitive well-being, and cerebral blood flow. And that's from supplements alone. Getting it from whole food is even better.</p>
+          <div class="card-callout">Researchers at Harvard Chan School of Public Health found omega-3 fatty acids to be among the most evidence-backed nutrients for reducing neurodegeneration risk. DHA specifically supports the hippocampus, the part of your brain responsible for forming new memories.</div>
+          <div class="card-how">
+            <p class="card-how-label">How to get enough</p>
+            <ul>
+              <li>Aim for 2 to 3 servings of fatty fish per week (salmon, sardines, mackerel, herring)</li>
+              <li>Canned sardines count completely and they're inexpensive</li>
+              <li>If you don't eat fish, algae-based omega-3 supplements deliver the same DHA directly</li>
+              <li>Walnuts and flaxseed provide ALA, a plant-based omega-3 that the body partially converts</li>
+            </ul>
+          </div>
+          <p class="source-tag">Harvard Chan School of Public Health · MIND Diet research · NIH omega-3 systematic review 2022</p>
+        </div>
+      </div>
+
+      <!-- FOOD 2: Leafy Greens -->
+      <div class="card fade-in" id="food-2">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🥬</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Food 02</p>
+            <h3 class="card-title">Dark Leafy Greens</h3>
+          </div>
+          <span class="card-num">02</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('food-2')">
+          Why your brain craves them
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Spinach, kale, Swiss chard, arugula, collard greens. The MIND diet, developed jointly by Rush University and Harvard Chan School of Public Health, placed leafy greens at the very top of its brain-protective food list. Participants who ate one or more servings daily had cognitive functioning equivalent to being 11 years younger than those who rarely ate them.</p>
+          <p>Why do they work so well? Mostly magnesium, folate, vitamin K, and lutein. Folate specifically helps regulate homocysteine, a compound that, when elevated, is strongly associated with cognitive decline and accelerated brain aging. Postmenopausal women with high homocysteine levels have a significantly higher progression rate from mild cognitive impairment to dementia.</p>
+          <div class="card-callout">Magnesium from greens does double duty. It supports nerve signal transmission and also helps regulate cortisol. Since cortisol competes with estrogen receptors in the brain, keeping it in check is genuinely neuroprotective in perimenopause.</div>
+          <div class="card-how">
+            <p class="card-how-label">How to get enough</p>
+            <ul>
+              <li>One to two generous handfuls daily is the target from the MIND diet research</li>
+              <li>Raw in salads, wilted into eggs or pasta, blended into smoothies all count equally</li>
+              <li>Frozen spinach is nutritionally comparable to fresh and far easier to use consistently</li>
+              <li>Add lemon juice to increase iron absorption when eating iron-rich greens</li>
+            </ul>
+          </div>
+          <p class="source-tag">Rush University / Harvard MIND Diet Study · MIND diet slows cognitive decline, Morris et al. 2015</p>
+        </div>
+      </div>
+
+      <!-- FOOD 3: Eggs -->
+      <div class="card fade-in" id="food-3">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🥚</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Food 03</p>
+            <h3 class="card-title">Eggs</h3>
+          </div>
+          <span class="card-num">03</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('food-3')">
+          Why your brain craves them
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Here's one most women don't know. Choline, found most richly in egg yolks, is the precursor to acetylcholine, your brain's primary memory and learning neurotransmitter. Here's the catch: estrogen helps your body produce choline on its own. When estrogen drops in perimenopause, your dietary need for choline goes up substantially.</p>
+          <p>Women need around 425mg of choline daily. Most get roughly 278mg from food. That gap matters more than most healthcare providers acknowledge. One egg delivers around 30% of your daily need. They also contain lutein and zeaxanthin, two antioxidants now being actively studied for their role in reducing cognitive decline risk.</p>
+          <div class="card-callout">The choline-estrogen connection is one of the more underappreciated pieces of perimenopause nutrition science. As estrogen declines, so does your body's ability to synthesise choline internally. Getting it from food becomes non-negotiable rather than optional.</div>
+          <div class="card-how">
+            <p class="card-how-label">How to get enough</p>
+            <ul>
+              <li>One whole egg daily delivers meaningful choline, B12, and fat-soluble antioxidants</li>
+              <li>Don't skip the yolk. That's where all the choline and lutein actually live</li>
+              <li>Other choline sources include liver, fish, and edamame if eggs aren't your thing</li>
+              <li>Pair with vegetables to optimise lutein absorption (fat helps lutein absorb)</li>
+            </ul>
+          </div>
+          <p class="source-tag">Food Network Perimenopause Nutrition report · Wright & Ward, The Menopause Diet Plan · American Journal of Clinical Nutrition</p>
+        </div>
+      </div>
+
+      <!-- FOOD 4: Berries -->
+      <div class="card fade-in" id="food-4">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🫐</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Food 04</p>
+            <h3 class="card-title">Berries</h3>
+          </div>
+          <span class="card-num">04</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('food-4')">
+          Why your brain craves them
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Blueberries, strawberries, raspberries, blackberries. The MIND diet gives berries their own specific category separate from other fruits, because the research on flavonoids and brain health is that distinct. Flavonoids are pigment compounds that cross the blood-brain barrier and directly reduce neuroinflammation.</p>
+          <p>Neuroinflammation is one of the key mechanisms driving both menopausal brain fog and longer-term neurodegeneration risk. As estrogen's anti-inflammatory protection wanes, dietary sources of anti-inflammatory compounds become more important. Berries are one of the most potent sources, gram for gram.</p>
+          <div class="card-callout">Neuroimaging research out of Weill Cornell shows that amyloid plaque accumulation in women often begins during the perimenopause transition itself. Flavonoid-rich foods are among the few dietary interventions with direct evidence of reducing amyloid burden in at-risk individuals.</div>
+          <div class="card-how">
+            <p class="card-how-label">How to get enough</p>
+            <ul>
+              <li>At least two servings per week is the MIND diet minimum. More is better</li>
+              <li>Frozen berries are nutritionally identical to fresh, often cheaper, and less waste</li>
+              <li>Add to oatmeal, plain yogurt, smoothies, or just eat them straight</li>
+              <li>Wild blueberries have higher flavonoid concentrations than cultivated varieties</li>
+            </ul>
+          </div>
+          <p class="source-tag">Rush University / Harvard MIND Diet Study · Weill Cornell Women's Brain Initiative · Dr. Lisa Mosconi research</p>
+        </div>
+      </div>
+
+      <!-- FOOD 5: Extra Virgin Olive Oil -->
+      <div class="card fade-in" id="food-5">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🫒</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Food 05</p>
+            <h3 class="card-title">Extra Virgin Olive Oil</h3>
+          </div>
+          <span class="card-num">05</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('food-5')">
+          Why your brain craves it
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Extra virgin olive oil is the fat at the core of both the Mediterranean diet and the MIND diet, both of which have the strongest evidence base of any dietary patterns for long-term brain protection. A landmark six-year randomised controlled trial found that adults who consumed about one litre of olive oil per week alongside a Mediterranean diet had significantly less cognitive decline than those who lowered fat intake.</p>
+          <p>The active compound is oleocanthal, a natural anti-inflammatory that works through a similar pathway to ibuprofen, inhibiting the same inflammatory enzymes. It also appears to support the brain's clearance of amyloid beta proteins, the same plaques that accumulate during the menopausal transition in genetically susceptible women.</p>
+          <div class="card-callout">The research is clear on the quality distinction. Extra virgin olive oil has significantly higher oleocanthal and polyphenol content than refined or "light" olive oil. The quality of what you buy genuinely matters here.</div>
+          <div class="card-how">
+            <p class="card-how-label">How to get enough</p>
+            <ul>
+              <li>Use it as your primary cooking and dressing fat. Don't ration it</li>
+              <li>Two to four tablespoons daily is consistent with the research amounts</li>
+              <li>Buy genuinely extra virgin: look for a harvest date within the last 18 months</li>
+              <li>It's stable enough for medium-heat cooking; reserve your best bottle for raw use</li>
+            </ul>
+          </div>
+          <p class="source-tag">PREDIMED Trial (New England Journal of Medicine) · Harvard Chan School MIND Diet · Weill Cornell Brain Health research</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SUPPLEMENTS ═══ -->
+<div id="tab-supplements" class="tab-content supplements">
+  <div class="section-wrap">
+    <div class="section-intro fade-in">
+      <p class="eyebrow">Evidence-backed support</p>
+      <h2>Five supplements <em>worth your attention</em></h2>
+      <p>A note before you read: supplements work best when they're filling a real gap, not replacing food. These five have genuine clinical backing for cognitive and nervous system support in women at this life stage. Always loop in your doctor before starting, especially if you're on any medications.</p>
+    </div>
+
+    <div class="cards-grid stagger">
+
+      <!-- SUPP 1: Omega-3 -->
+      <div class="card fade-in" id="supp-1">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🐠</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Supplement 01</p>
+            <h3 class="card-title">Omega-3 (DHA + EPA)</h3>
+          </div>
+          <span class="card-num">01</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('supp-1')">
+          What the research says
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Omega-3s are the most consistently researched supplement for menopausal cognitive symptoms. DHA specifically makes up a significant part of brain cell membrane structure. EPA has the stronger anti-inflammatory profile. You want both.</p>
+          <p>A 2022 systematic review covering over 1,300 participants across nine randomised controlled trials found omega-3 supplementation significantly improved learning, memory, cognitive well-being, and cerebral blood flow. There's also meaningful evidence for mood effects: omega-3 supplementation reduced depressive symptoms associated with the menopausal transition in an open clinical trial published in the Journal of Affective Disorders.</p>
+          <div class="card-callout">If you're not eating fatty fish two to three times per week, a supplement is genuinely warranted. This isn't a "nice to have" for the perimenopausal brain. It's closer to a maintenance nutrient.</div>
+          <div class="card-how">
+            <p class="card-how-label">What to look for</p>
+            <ul>
+              <li>Look for a combined DHA and EPA dose of 1,000mg to 2,000mg daily</li>
+              <li>Check the label: total fish oil dose isn't the same as DHA+EPA content</li>
+              <li>Algae-based omega-3 is equally effective and better for those who avoid fish</li>
+              <li>Take with food to improve absorption and reduce any GI discomfort</li>
+            </ul>
+          </div>
+          <p class="source-tag">Dighriri et al. 2022 systematic review, Nutrients · Freeman et al. 2011, Journal of Affective Disorders · Harvard Medical School</p>
+        </div>
+      </div>
+
+      <!-- SUPP 2: Magnesium -->
+      <div class="card fade-in" id="supp-2">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🧲</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Supplement 02</p>
+            <h3 class="card-title">Magnesium</h3>
+          </div>
+          <span class="card-num">02</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('supp-2')">
+          What the research says
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Magnesium is involved in over 300 enzymatic reactions in the body. It's essential for nerve signal transmission, sleep regulation, cortisol management, and neuromuscular function. Somewhere between 15% and 50% of people have suboptimal levels, and most don't know it because standard blood tests don't reliably reflect tissue magnesium status.</p>
+          <p>A 2024 systematic review and meta-analysis found that higher magnesium intake was associated with better cognitive function in adults. A separate study found that higher dietary magnesium was related to larger brain volumes and fewer white matter lesions. For perimenopausal women specifically, the cortisol-calming effects of adequate magnesium matter because chronically elevated cortisol is directly neurotoxic.</p>
+          <div class="card-callout">Magnesium glycinate and magnesium L-threonate are the two forms with the best absorption and brain-specific evidence. L-threonate in particular crosses the blood-brain barrier more effectively than most other forms, making it the preferred choice for cognitive support.</div>
+          <div class="card-how">
+            <p class="card-how-label">What to look for</p>
+            <ul>
+              <li>Magnesium glycinate (300-400mg) is excellent for sleep and anxiety</li>
+              <li>Magnesium L-threonate (1,500-2,000mg of the compound) is best for brain-specific effects</li>
+              <li>Take in the evening. Magnesium's calming effects make it a natural sleep supporter</li>
+              <li>Avoid magnesium oxide, it has poor bioavailability and mainly works as a laxative</li>
+            </ul>
+          </div>
+          <p class="source-tag">Chen et al. 2024 systematic review · Alateeq et al. 2023, European Journal of Nutrition · Massachusetts General Hospital</p>
+        </div>
+      </div>
+
+      <!-- SUPP 3: Vitamin D -->
+      <div class="card fade-in" id="supp-3">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>☀️</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Supplement 03</p>
+            <h3 class="card-title">Vitamin D3</h3>
+          </div>
+          <span class="card-num">03</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('supp-3')">
+          What the research says
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Vitamin D receptors exist throughout the brain, including in areas involved in memory and mood regulation. Low vitamin D is extremely common in postmenopausal women, and it's consistently associated with increased risk of depression, cognitive decline, and fatigue. These happen to be the same symptoms most commonly dismissed as "just menopause."</p>
+          <p>The northern hemisphere factor is real. If you're living above roughly 35 degrees latitude (which includes most of Canada, the UK, and much of the northern US) and not supplementing, you're almost certainly deficient for a large part of the year regardless of how much time you spend outside.</p>
+          <div class="card-callout">There's a meaningful synergy between vitamin D and magnesium. Research suggests adequate magnesium is required to activate vitamin D properly in the body. Taking both together produces better cognitive outcomes than either alone, according to several studies in older adults.</div>
+          <div class="card-how">
+            <p class="card-how-label">What to look for</p>
+            <ul>
+              <li>Get your levels tested first. 25-hydroxyvitamin D blood test tells you where you stand</li>
+              <li>1,000 IU to 4,000 IU daily of D3 is the typical maintenance dose range</li>
+              <li>Take D3, not D2. D3 is significantly more effective at raising blood levels</li>
+              <li>Take with a meal containing fat for optimal absorption</li>
+            </ul>
+          </div>
+          <p class="source-tag">Harvard Medical School Women's Health research · Weill Cornell Medicine brain health program · NIH Office of Dietary Supplements</p>
+        </div>
+      </div>
+
+      <!-- SUPP 4: B Vitamins -->
+      <div class="card fade-in" id="supp-4">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🅱️</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Supplement 04</p>
+            <h3 class="card-title">B Vitamins (B6, B9, B12)</h3>
+          </div>
+          <span class="card-num">04</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('supp-4')">
+          What the research says
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>B vitamins do several things the menopausal brain specifically needs. They're essential for neurotransmitter production, nerve function, and energy metabolism in brain cells. But the most critical role is homocysteine regulation. Elevated homocysteine is one of the strongest dietary predictors of cognitive decline and progression from mild cognitive impairment to dementia.</p>
+          <p>B6, B9 (folate), and B12 together lower homocysteine levels. A meta-analysis on B vitamin supplementation in postmenopausal women found significant improvements in cognitive function. B12 is especially worth noting because absorption declines with age and with common medications like metformin and proton pump inhibitors. Many women over 45 are walking around deficient without knowing it.</p>
+          <div class="card-callout">If you're taking a proton pump inhibitor for reflux, or if you've been on metformin for blood sugar management, ask your doctor to test your B12 levels. These medications significantly impair B12 absorption, and the deficiency mimics menopause brain fog almost perfectly.</div>
+          <div class="card-how">
+            <p class="card-how-label">What to look for</p>
+            <ul>
+              <li>A B-complex supplement covers all three, but testing first helps identify specific gaps</li>
+              <li>Methylated forms (methylcobalamin for B12, methylfolate for B9) are better absorbed</li>
+              <li>Women with MTHFR gene variants specifically need methylfolate rather than folic acid</li>
+              <li>B12 levels are easy to test. Ask for it at your next blood draw</li>
+            </ul>
+          </div>
+          <p class="source-tag">Zhang et al. systematic review on B vitamins and cognition in postmenopausal women · Zuliani et al. 2024, homocysteine and cognitive progression</p>
+        </div>
+      </div>
+
+      <!-- SUPP 5: Lion's Mane -->
+      <div class="card fade-in" id="supp-5">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🍄</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Supplement 05</p>
+            <h3 class="card-title">Lion's Mane Mushroom</h3>
+          </div>
+          <span class="card-num">05</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('supp-5')">
+          What the research says
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Lion's mane is one of the most interesting emerging areas in brain health research. It contains two unique compounds, hericenones and erinacines, that stimulate nerve growth factor (NGF), a protein essential for the growth, maintenance, and repair of brain cells. The hippocampus, your primary memory centre, is particularly responsive to NGF.</p>
+          <p>A double-blind, placebo-controlled trial found that adults over 50 who took lion's mane for 12 weeks showed improved cognitive functioning, including memory. A separate study specifically found lowered depression and anxiety scores in menopausal women taking lion's mane over four weeks. It's still early science but it's legitimate science, not marketing.</p>
+          <div class="card-callout">This one's worth being honest about: the research is promising rather than definitive. It's not in the same evidence tier as omega-3s or B vitamins. But for women experiencing both cognitive fog and mood changes, the safety profile is good and the mechanism is genuinely compelling.</div>
+          <div class="card-how">
+            <p class="card-how-label">What to look for</p>
+            <ul>
+              <li>Minimum effective dose appears to be around 1,000mg to 3,000mg daily</li>
+              <li>Look for products standardised for hericenones and erinacines content</li>
+              <li>Give it at least 8 to 12 weeks. Effects are cumulative, not immediate</li>
+              <li>Avoid if you have a mushroom allergy. Stop before any planned surgery due to mild anticoagulant properties</li>
+            </ul>
+          </div>
+          <p class="source-tag">Mori et al. 2009 placebo-controlled trial · PMC Lion's Mane and menopausal mood study · LiverTox clinical data NIH 2024</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HABITS ═══ -->
+<div id="tab-habits" class="tab-content habits">
+  <div class="section-wrap">
+    <div class="section-intro fade-in">
+      <p class="eyebrow">Daily non-negotiables</p>
+      <h2>Five habits that <em>change the trajectory</em></h2>
+      <p>These aren't wellness suggestions. They're practices with genuine neurological mechanisms behind them. The research is clear on all five. The hard part isn't knowing what to do. It's doing it consistently.</p>
+    </div>
+
+    <div class="cards-grid stagger">
+
+      <!-- HABIT 1: Resistance Training -->
+      <div class="card fade-in" id="habit-1">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🏋️</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Habit 01</p>
+            <h3 class="card-title">Resistance Training</h3>
+          </div>
+          <span class="card-num">01</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('habit-1')">
+          Why this is medicine, not fitness
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Resistance training increases BDNF. Brain-derived neurotrophic factor is essentially the brain's own growth and repair hormone. It supports the survival of existing neurons, encourages new neural connections, and directly counteracts some of the neurological effects of estrogen loss. Cardiovascular exercise helps too, but the evidence for resistance training's specific effect on cognitive function is particularly strong.</p>
+          <p>Research also shows that women in perimenopause who engage in regular physical activity have a 39% lower risk of depression symptoms and a 33% lower risk of anxiety compared to inactive women. That's not a supplement. That's 2 to 3 sessions a week with weights.</p>
+          <div class="card-callout">Neurologist Dr. Kenda Alhadid-Majowski at Massachusetts General Hospital and Harvard Medical School notes that exercise directly supports the vascular health of the brain, which is especially important as estrogen's vascular protective effects decline during perimenopause.</div>
+          <div class="card-how">
+            <p class="card-how-label">How to actually do it</p>
+            <ul>
+              <li>Two to three sessions per week of 30 to 45 minutes is the research-backed minimum</li>
+              <li>Compound movements like squats, deadlifts, rows, and presses recruit the most muscle and generate the most BDNF response</li>
+              <li>You don't need a gym. Bodyweight and resistance bands produce real results</li>
+              <li>If you're new to lifting, one session with a trainer to learn the basics is worth every penny</li>
+            </ul>
+          </div>
+          <p class="source-tag">Massachusetts General Hospital / Harvard Medical School, Dr. Alhadid-Majowski · Frontiers in Public Health, mind-body exercise meta-analysis 2024</p>
+        </div>
+      </div>
+
+      <!-- HABIT 2: Prioritising Sleep Architecture -->
+      <div class="card fade-in" id="habit-2">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🌙</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Habit 02</p>
+            <h3 class="card-title">Protecting Sleep Architecture</h3>
+          </div>
+          <span class="card-num">02</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('habit-2')">
+          Why this goes way beyond feeling rested
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>During deep sleep, your brain runs a cleaning system called the glymphatic system. It literally flushes out metabolic waste, including the amyloid beta proteins that accumulate in Alzheimer's. This isn't metaphorical. It's a physical process that requires adequate sleep depth and duration to complete. When sleep is fragmented, as it routinely is in perimenopause due to night sweats and progesterone loss, that cleaning cycle doesn't finish properly.</p>
+          <p>Progesterone has a direct sedating effect. It's one reason many women feel they sleep better in the luteal phase of their cycle. As progesterone declines in perimenopause, sleep architecture deteriorates. You're not imagining that your sleep is worse. The hormonal scaffolding that used to support it is shifting.</p>
+          <div class="card-callout">Harvard researchers contributing to the SWAN study specifically noted sleep disruption as one of the core mechanisms linking perimenopause to long-term cognitive risk. It's not just that you're tired. Chronic sleep disruption during this transition has documented downstream effects on brain structure.</div>
+          <div class="card-how">
+            <p class="card-how-label">What actually helps</p>
+            <ul>
+              <li>A cool bedroom (below 18°C / 65°F) directly reduces hot flash frequency at night</li>
+              <li>Cut caffeine by early afternoon. Its half-life is 5 to 7 hours. That 3pm coffee is still in your system at 9pm</li>
+              <li>Magnesium glycinate taken at night supports both sleep onset and depth</li>
+              <li>Talk to your doctor about progesterone specifically. Body-identical progesterone has the strongest evidence for improving sleep architecture in perimenopause</li>
+            </ul>
+          </div>
+          <p class="source-tag">Harvard Health SWAN study contributors · Harvard Women's Health Watch, Dr. Heather Hirsch · Weill Cornell Women's Brain Initiative</p>
+        </div>
+      </div>
+
+      <!-- HABIT 3: Vagus Nerve / Breathwork -->
+      <div class="card fade-in" id="habit-3">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🌬️</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Habit 03</p>
+            <h3 class="card-title">Daily Breathwork & Vagus Nerve Activation</h3>
+          </div>
+          <span class="card-num">03</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('habit-3')">
+          Why this changes your nervous system baseline
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>The vagus nerve is the longest cranial nerve in your body. It connects your brainstem to your heart, lungs, gut, and most of your major organs, and it's the primary highway of your parasympathetic nervous system, the "rest and digest" mode that counteracts stress. Vagal tone, basically how well your vagus nerve functions, is directly tied to anxiety, cognitive control, emotional regulation, and even inflammation.</p>
+          <p>During perimenopause, declining progesterone and erratic estrogen make the nervous system hyperreactive. The anxiety that arrives "out of nowhere" is partly your vagal tone dropping. The good news is you can train it back up. Deliberately. Research from Mass General Hospital and Cedars-Sinai confirms that slow diaphragmatic breathing, humming, yoga, and meditation all directly activate the vagus nerve and raise vagal tone over time.</p>
+          <div class="card-callout">A six-week HRV biofeedback protocol (which is essentially structured breathing training) was found to reduce both trait anxiety and depressive symptoms. That's the same mechanism as slow breathing practices. Your nervous system isn't broken. It's trainable.</div>
+          <div class="card-how">
+            <p class="card-how-label">Where to start</p>
+            <ul>
+              <li>Box breathing: 4 counts in, 4 hold, 4 out, 4 hold. Even 3 minutes shifts your state</li>
+              <li>Extended exhale breathing: breathe in for 4, out for 8. The long exhale activates the vagus most directly</li>
+              <li>Humming, singing, or chanting while showering genuinely activates vagal pathways</li>
+              <li>Cold water on your face for 30 seconds triggers the diving reflex and activates the vagus quickly in a moment of acute anxiety</li>
+            </ul>
+          </div>
+          <p class="source-tag">Massachusetts General Hospital vagus nerve research · Cedars-Sinai cognitive health research · Frontiers in Psychology 2025</p>
+        </div>
+      </div>
+
+      <!-- HABIT 4: Mindfulness / Meditation -->
+      <div class="card fade-in" id="habit-4">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🧘</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Habit 04</p>
+            <h3 class="card-title">Mindfulness Practice</h3>
+          </div>
+          <span class="card-num">04</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('habit-4')">
+          Why 10 minutes matters more than you'd expect
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Mindfulness meditation consistently reduces both anxiety and depression symptoms in menopausal women across multiple meta-analyses. But the mechanism goes deeper than "it helps you relax." Regular meditation activates neural structures involved in attention and autonomic nervous system control. It raises melatonin levels and brain GABA concentrations, the inhibitory neurotransmitter that essentially acts as your brain's braking system for the stress response.</p>
+          <p>Cedars-Sinai research found a clear link between meditation, mindfulness, and reduced risk of cognitive impairment. It also noted that meditation lowers blood pressure, and hypertension is independently associated with increased cognitive decline risk. So the benefits compound in multiple directions.</p>
+          <div class="card-callout">You don't have to be good at meditating for it to work. The research doesn't show benefits only in experienced meditators. Even brief, consistent practice (10 to 15 minutes daily) produces measurable changes in HRV, cortisol levels, and self-reported cognitive clarity within weeks.</div>
+          <div class="card-how">
+            <p class="card-how-label">Practical ways to start</p>
+            <ul>
+              <li>Apps like Insight Timer, Calm, or Headspace have specific programs for perimenopause and anxiety</li>
+              <li>Yoga nidra (guided body scan, no movement required) is especially effective for nervous system regulation</li>
+              <li>Even sitting quietly and focusing on your breathing for 10 minutes counts as practice</li>
+              <li>Morning practice tends to have more impact on cortisol regulation throughout the day than evening practice</li>
+            </ul>
+          </div>
+          <p class="source-tag">Frontiers in Public Health, mind-body therapies for menopausal women meta-analysis 2025 · Cedars-Sinai brain health research · Menopause journal RCT data</p>
+        </div>
+      </div>
+
+      <!-- HABIT 5: Social Connection -->
+      <div class="card fade-in" id="habit-5">
+        <div class="card-header">
+          <div class="card-icon-wrap"><span>🤝</span></div>
+          <div class="card-title-block">
+            <p class="card-label">Habit 05</p>
+            <h3 class="card-title">Intentional Social Connection</h3>
+          </div>
+          <span class="card-num">05</span>
+        </div>
+        <button class="card-expand-btn" onclick="toggleCard('habit-5')">
+          Why isolation is a brain health risk
+          <div class="expand-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#5A6378" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </button>
+        <div class="card-body">
+          <p>Harvard's longest-running study on adult wellbeing, now nearly 80 years old, found that close relationships were the single strongest predictor of both longevity and cognitive health into old age. Not diet. Not exercise. Relationships. This isn't soft science. Social isolation is now recognised by the CDC and WHO as a significant public health risk with measurable effects on brain structure and function.</p>
+          <p>For women in perimenopause, the isolation risk is real and underappreciated. Symptoms like brain fog, mood changes, and anxiety often cause women to withdraw precisely when connection would help most. Social engagement activates brain regions involved in executive function and emotional regulation. It also reduces cortisol and raises oxytocin, which has direct anti-inflammatory effects in the brain.</p>
+          <div class="card-callout">Being in a community like this one isn't just emotionally supportive. It's neurologically protective. Feeling understood by other women who are in the same experience reduces the threat response and lowers chronic cortisol. That matters for your brain as much as any supplement on this list.</div>
+          <div class="card-how">
+            <p class="card-how-label">Making it count</p>
+            <ul>
+              <li>Quality over quantity. One or two deep connections protect cognitive health more than many surface ones</li>
+              <li>In-person connection has stronger hormonal effects than digital, but digital community genuinely counts too</li>
+              <li>Group exercise classes combine the social and movement benefits simultaneously</li>
+              <li>Talking about what you're going through, out loud to someone safe, reduces the cognitive load of carrying it alone</li>
+            </ul>
+          </div>
+          <p class="source-tag">Harvard Study of Adult Development (80-year study) · Harvard Gazette on community and longevity · CDC Social Connection and Health 2023</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DAILY TRACKER -->
+<section class="tracker-strip">
+  <div class="tracker-inner">
+    <h3>Today's <em>Brain Health Check-In</em></h3>
+    <p>Tap the ones you've done today. It all adds up.</p>
+    <div class="tracker-chips" id="trackerChips">
+      <button class="tracker-chip" onclick="toggleChip(this)">🐟 Fatty fish</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🥬 Leafy greens</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🥚 Eggs / choline</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🫐 Berries</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🫒 Olive oil</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">💊 Omega-3</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🧲 Magnesium</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">☀️ Vitamin D</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🅱️ B vitamins</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🍄 Lion's mane</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🏋️ Resistance training</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🌙 Good sleep</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🌬️ Breathwork</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🧘 Mindfulness</button>
+      <button class="tracker-chip" onclick="toggleChip(this)">🤝 Connection</button>
+    </div>
+    <p class="tracker-count">You've checked off <span id="chipCount">0</span> of 15 today</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <p>"You can't control the hormonal shift. But you can absolutely influence how your brain weathers it."</p>
+  <span>Brainnovation Network</span>
+</footer>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <p>This content is educational and intended for informational purposes only. It does not constitute medical advice. Please consult your healthcare provider before starting any new supplement or making significant changes to your diet or exercise routine.</p>
+</div>
+
+<script>
+  // TABS
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    // re-trigger fade-ins
+    document.querySelectorAll('#tab-' + id + ' .fade-in').forEach(el => {
+      el.classList.remove('visible');
+      setTimeout(() => el.classList.add('visible'), 60);
+    });
+    window.scrollTo({ top: document.querySelector('.tab-nav').offsetTop - 10, behavior: 'smooth' });
+  }
+
+  // CARDS
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    const wasOpen = card.classList.contains('open');
+    // close all in same section
+    const parent = card.closest('.tab-content');
+    parent.querySelectorAll('.card.open').forEach(c => c.classList.remove('open'));
+    if (!wasOpen) card.classList.add('open');
+  }
+
+  // TRACKER
+  function toggleChip(el) {
+    el.classList.toggle('done');
+    const count = document.querySelectorAll('.tracker-chip.done').length;
+    document.getElementById('chipCount').textContent = count;
+  }
+
+  // FADE IN OBSERVER
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Init first tab fades
+  setTimeout(() => {
+    document.querySelectorAll('#tab-foods .fade-in').forEach(el => el.classList.add('visible'));
+  }, 200);
+</script>
+</body>
+</html>
